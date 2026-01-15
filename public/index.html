@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Dasar -->
+    <title>DramaBox API Documentation</title>
+    <meta name="description" content="Dokumentasi DramaBox API. Akses data drama terbaru, trending, pencarian populer, dan link streaming semua episode dengan mudah dan cepat.">
+    <meta name="keywords" content="DramaBox API, API Drama, Streaming Drama API, Drama Terbaru, Trending Drama, Sansekai, API Documentation, API Dracin, API DRama China, API DramaBox, DramaBox Github, DramaBox API, Dramabox API Github, API DRamaBox Github">
+    <meta name="author" content="Sansekai">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://dramabox.sansekai.my.id/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dramabox.sansekai.my.id/">
+    <meta property="og:title" content="DramaBox API Documentation">
+    <meta property="og:description" content="Dapatkan akses API untuk data drama terbaru, trending, pencarian drama dan link streaming semua episode.">
+    <meta property="og:image" content="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://dramabox.sansekai.my.id/">
+    <meta property="twitter:title" content="DramaBox API">
+    <meta property="twitter:description" content="Dapatkan akses API untuk data drama terbaru, trending, pencarian drama dan link streaming semua episode.">
+    <meta property="twitter:image" content="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png">
+
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
+    <link rel="shortcut icon" href="https://fastly.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png" />
+    
+    <style>
+        html {
+            box-sizing: border-box;
+            overflow: -moz-scrollbars-vertical;
+            overflow-y: scroll;
+        }
+
+        *, *:before, *:after {
+            box-sizing: inherit;
+        }
+
+        body {
+            margin: 0;
+            background: #fafafa;
+        }
+
+        /* Kustomisasi sedikit agar lebih modern */
+        .swagger-ui .topbar {
+            background-color: #0f172a;
+        }
+    </style>
+</head>
+<body>
+    <div id="swagger-ui"></div>
+
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js" charset="UTF-8"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js" charset="UTF-8"></script>
+    <script>
+        window.onload = function() {
+            // Konfigurasi Spesifikasi OpenAPI
+            const spec = {
+                openapi: "3.0.0",
+                info: {
+                    title: "DramaBox API Documentation",
+                    description: "Selamat datang di dokumentasi DramaBox API.<br>Anda tertarik untuk memiliki source code lengkap dari API ini? Silakan klik link pembelian: [Beli Source Code](https://lynk.id/sansekai/mxd6j2ezmxoe).",
+                    version: "1.0.0",
+                },
+                servers: [
+                    {
+                        url: "https://dramabox.sansekai.my.id/api",
+                        description: "Production Server"
+                    },
+                    {
+                        url: "http://localhost:5000/api",
+                        description: "Local Server"
+                    }
+                ],
+                paths: {
+                    "/dramabox/vip": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Halaman VIP",
+                            description: "Mengambil daftar drama di halaman VIP.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/dubindo": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Ambil list drama dub indo",
+                            description: `Mengambil list drama dub indo dari kategori terpopuler atau terbaru`,
+                            parameters: [
+                                {
+                                    name: "classify",
+                                    in: "query",
+                                    required: true,
+                                    description: `Mengambil list drama dub indo.
+<br>Classify = <b>terpopuler</b> atau <b>terbaru</b>`,
+                                    schema: { type: "string" }
+                                },
+                                {
+                                    name: "page",
+                                    in: "query",
+                                    required: false,
+                                    description: "Nomor halaman.",
+                                    schema: { type: "integer" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil list drama dub indo" }
+                            }
+                        }
+                    },
+                    "/dramabox/randomdrama": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Random Drama Video",
+                            description: "Mengambil video drama secara acak (For You Versi Video).",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/foryou": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "For You (Untukmu)",
+                            description: "Mengambil daftar drama rekomendasi untuk pengguna.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/latest": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Drama Terbaru",
+                            description: "Mengambil daftar drama yang baru dirilis.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/trending": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Trending Drama",
+                            description: "Mengambil daftar drama yang sedang populer.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/populersearch": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Pencarian Populer",
+                            description: "Mengambil daftar kata kunci pencarian yang paling banyak dicari.",
+                            responses: {
+                                200: { description: "Berhasil mengambil data" }
+                            }
+                        }
+                    },
+                    "/dramabox/search": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Cari Drama",
+                            description: "Mencari drama berdasarkan judul atau kueri tertentu.",
+                            parameters: [
+                                {
+                                    name: "query",
+                                    in: "query",
+                                    required: true,
+                                    description: "Kata kunci pencarian (contoh: pewaris)",
+                                    schema: { type: "string" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mencari data" }
+                            }
+                        }
+                    },
+                    "/dramabox/detail": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Ambil Detail Drama",
+                            description: `Mengambil detail drama dari bookId.`,
+                            parameters: [
+                                {
+                                    name: "bookId",
+                                    in: "query",
+                                    required: true,
+                                    description: "ID unik drama (contoh: 41000116666)",
+                                    schema: { type: "string" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil detail drama" }
+                            }
+                        }
+                    },
+                    "/dramabox/allepisode": {
+                        get: {
+                            tags: ["Dramabox"],
+                            summary: "Ambil Semua Episode",
+                            description: `Mengambil link streaming untuk seluruh episode dari sebuah drama.
+                            <br><b>NOTE: Proses ini membutuhkan waktu tergantung jumlah episode.</b>`,
+                            parameters: [
+                                {
+                                    name: "bookId",
+                                    in: "query",
+                                    required: true,
+                                    description: "ID unik drama (contoh: 41000116666)",
+                                    schema: { type: "string" }
+                                }
+                            ],
+                            responses: {
+                                200: { description: "Berhasil mengambil daftar episode" }
+                            }
+                        }
+                    }
+                }
+            };
+
+            // Inisialisasi Swagger UI
+            const ui = SwaggerUIBundle({
+                spec: spec,
+                dom_id: '#swagger-ui',
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                plugins: [
+                    SwaggerUIBundle.plugins.DownloadUrl
+                ],
+                layout: "BaseLayout",
+                defaultModelsExpandDepth: -1
+            });
+
+            window.ui = ui;
+        };
+    </script>
+</body>
+</html>
